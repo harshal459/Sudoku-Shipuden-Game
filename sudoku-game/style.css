@@ -210,10 +210,10 @@ input {
 
 .subtitleP1 {
   color: rgba(58, 40, 31, 0.8);
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.6;
   font-family: "Sawarabi Mincho", serif;
-  margin-left: 60px;
+  margin-left: 40px;
 }
 
 .subtitleP2 {
