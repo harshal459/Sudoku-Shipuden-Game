@@ -31,21 +31,119 @@ body {
   min-height: 100vh;
   color: var(--ink);
   font-family: "Sawarabi Mincho", serif;
-  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
+  background: url("assets/backgrounds/background.png") center center / cover no-repeat fixed;
   position: relative;
   overflow-x: hidden;
 }
 
-body:has(#profile-screen:not([hidden])) {
-  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
-}
-
-body:has(#home-screen:not([hidden])) {
-  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
-}
-
 body:has(#game-screen:not([hidden])) {
-  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
+  background: url("assets/backgrounds/profile-bg.png") center center / cover no-repeat fixed;
+}
+
+.nature-layer {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.leaf {
+  position: absolute;
+  width: 28px;
+  height: 14px;
+  border-radius: 0 100% 0 100%;
+  background: linear-gradient(135deg, rgba(125, 151, 82, 0.78), rgba(54, 91, 48, 0.8));
+  box-shadow: 0 2px 6px rgba(42, 57, 32, 0.2);
+  animation: driftLeaf 13s ease-in-out infinite;
+}
+
+.leaf::after {
+  position: absolute;
+  top: 50%;
+  left: 15%;
+  width: 72%;
+  height: 1px;
+  background: rgba(235, 224, 172, 0.72);
+  content: "";
+  transform: rotate(-24deg);
+  transform-origin: center;
+}
+
+.leaf-one {
+  top: 24%;
+  left: 13%;
+}
+
+.leaf-two {
+  top: 16%;
+  right: 12%;
+  animation-delay: -4s;
+  animation-duration: 16s;
+}
+
+.leaf-three {
+  bottom: 24%;
+  left: 20%;
+  animation-delay: -8s;
+  animation-duration: 15s;
+}
+
+.leaf-four {
+  right: 17%;
+  bottom: 18%;
+  animation-delay: -2s;
+  animation-duration: 18s;
+}
+
+.ember {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffd879;
+  box-shadow: 0 0 9px 3px rgba(238, 129, 37, 0.58);
+  animation: emberFall 12s linear infinite;
+}
+
+.ember-one {
+  top: -8px;
+  left: 29%;
+}
+
+.ember-two {
+  top: -8px;
+  left: 48%;
+  animation-delay: -5s;
+  animation-duration: 15s;
+}
+
+.ember-three {
+  top: -8px;
+  left: 71%;
+  animation-delay: -9s;
+  animation-duration: 13s;
+}
+
+.ember-four {
+  top: -8px;
+  left: 88%;
+  animation-delay: -2s;
+  animation-duration: 17s;
+}
+
+.ember-five {
+  top: -8px;
+  left: 38%;
+  animation-delay: -7s;
+  animation-duration: 14s;
+}
+
+.ember-six {
+  top: -8px;
+  left: 60%;
+  animation-delay: -11s;
+  animation-duration: 16s;
 }
 
 button,
@@ -118,14 +216,6 @@ input {
 }
 
 .scroll-top-roller,
-.scroll-bottom-roller {
-  display: none;
-}
-
-.scroll-top-roller {
-  display: none;
-}
-
 .scroll-bottom-roller {
   display: none;
 }
@@ -482,7 +572,8 @@ input {
     font-size: clamp(28px, 9vw, 38px);
   }
 
-  .subtitle {
+  .subtitleP1,
+  .subtitleP2 {
     font-size: 13px;
   }
 }
@@ -526,7 +617,7 @@ input {
 .player-avatar img {
   width: 100%;
   height: 100%;
-  object-fit:fill;
+  object-fit: cover;
 }
 
 .selected-character {
@@ -593,10 +684,6 @@ input {
 .home-controls > .text-button {
   display: block;
   margin: 12px auto 0;
-}
-
-.game-card {
-  padding: 18px 18px 10px;
 }
 
 .game-toolbar {
@@ -783,12 +870,6 @@ footer {
   pointer-events: none;
 }
 
-@keyframes drift {
-  to {
-    transform: translate(22px, -18px) scale(1.05);
-  }
-}
-
 @keyframes driftLeaf {
   0% {
     transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
@@ -955,40 +1036,6 @@ body:has(#home-screen:not([hidden])) .brand-light {
   --blue: #ef7b24;
   --blue-soft: #fff0df;
   --line: #e8ddc8;
-}
-
-body:has(#game-screen:not([hidden])) {
-  background-color: #f1e4c8;
-  background-image:
-    radial-gradient(
-      ellipse 66px 36px at 2% 12%,
-      transparent 52%,
-      rgba(166, 48, 47, 0.16) 55% 66%,
-      transparent 69%
-    ),
-    radial-gradient(
-      ellipse 38px 24px at 7% 12%,
-      rgba(166, 48, 47, 0.07) 0 58%,
-      transparent 62%
-    ),
-    radial-gradient(
-      ellipse 66px 36px at 98% 86%,
-      transparent 52%,
-      rgba(166, 48, 47, 0.15) 55% 66%,
-      transparent 69%
-    ),
-    radial-gradient(
-      ellipse 38px 24px at 93% 86%,
-      rgba(166, 48, 47, 0.07) 0 58%,
-      transparent 62%
-    ),
-    repeating-linear-gradient(
-      0deg,
-      rgba(112, 78, 42, 0.018) 0 1px,
-      transparent 1px 4px
-    ),
-    radial-gradient(ellipse at 50% 35%, #fbf3df 0%, #f1e4c8 72%, #e7d4ae 100%);
-  background-size: cover;
 }
 
 body:has(#game-screen:not([hidden])) .topbar {
@@ -1330,11 +1377,7 @@ body:has(#game-screen:not([hidden])) .actions .button-primary:hover {
   }
 
   body:has(#game-screen:not([hidden])) .cell {
-    font-size: 14px;
+    font-size: 15px;
   }
 
-}
-
-body:has(#game-screen:not([hidden])) {
-  background: url("assets/backgrounds/profile-bg.png") center center / cover no-repeat fixed;
 }
