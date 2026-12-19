@@ -31,21 +31,21 @@ body {
   min-height: 100vh;
   color: var(--ink);
   font-family: "Sawarabi Mincho", serif;
-  background: url("assets/backgrounds/background.png") center center / cover no-repeat fixed;
+  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
   position: relative;
   overflow-x: hidden;
 }
 
 body:has(#profile-screen:not([hidden])) {
-  background: url("assets/backgrounds/background.png") center center / cover no-repeat fixed;
+  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
 }
 
 body:has(#home-screen:not([hidden])) {
-  background: url("assets/backgrounds/background.png") center center / cover no-repeat fixed;
+  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
 }
 
 body:has(#game-screen:not([hidden])) {
-  background: url("assets/backgrounds/background.png") center center / cover no-repeat fixed;
+  background: url("assets/backgrounds/background.webp") center center / cover no-repeat fixed;
 }
 
 button,
