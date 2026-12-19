@@ -28,6 +28,7 @@ let elapsedSeconds = 0;
 let timerInterval = null;
 let gameOver = false;
 let checkedWrongCells = new Set();
+let countedWrongCells = new Set();
 let avatarLoopStart = 0;
 let avatarLoopWidth = 0;
 let avatarWheelTarget = 0;
@@ -395,8 +396,10 @@ function enterNumber(number) {
   }
   const [row, col] = selectedCell;
   if (puzzle[row][col] !== 0) return;
+  const cellKey = `${row}-${col}`;
   currentBoard[row][col] = number;
-  checkedWrongCells.delete(`${row}-${col}`);
+  checkedWrongCells.delete(cellKey);
+  if (number === solution[row][col]) countedWrongCells.delete(cellKey);
   renderBoard();
   setMessage('Number entered. Use Check board to verify your progress.');
   if (isBoardComplete()) finishGame();
@@ -406,8 +409,10 @@ function eraseNumber() {
   if (!selectedCell || gameOver) return;
   const [row, col] = selectedCell;
   if (puzzle[row][col] !== 0) return;
+  const cellKey = `${row}-${col}`;
   currentBoard[row][col] = 0;
-  checkedWrongCells.delete(`${row}-${col}`);
+  checkedWrongCells.delete(cellKey);
+  countedWrongCells.delete(cellKey);
   renderBoard();
   setMessage('Cell cleared.');
 }
@@ -421,21 +426,31 @@ function isBoardComplete() {
 function checkBoard() {
   if (gameOver) return;
   let wrongCount = 0;
+  let newMistakeCount = 0;
   let emptyCount = 0;
   checkedWrongCells = new Set();
 
   for (let row = 0; row < 9; row++) {
     for (let col = 0; col < 9; col++) {
-      if (currentBoard[row][col] === 0) emptyCount++;
-      else if (currentBoard[row][col] !== solution[row][col]) {
+      const cellKey = `${row}-${col}`;
+      if (currentBoard[row][col] === 0) {
+        emptyCount++;
+        countedWrongCells.delete(cellKey);
+      } else if (currentBoard[row][col] !== solution[row][col]) {
         wrongCount++;
-        checkedWrongCells.add(`${row}-${col}`);
+        checkedWrongCells.add(cellKey);
+        if (!countedWrongCells.has(cellKey)) {
+          countedWrongCells.add(cellKey);
+          newMistakeCount++;
+        }
+      } else {
+        countedWrongCells.delete(cellKey);
       }
     }
   }
 
   if (wrongCount > 0) {
-    mistakes++;
+    mistakes = Math.min(3, mistakes + newMistakeCount);
     mistakesElement.textContent = `${mistakes} / 3`;
     renderBoard();
     setMessage(`${wrongCount} incorrect ${wrongCount === 1 ? 'entry' : 'entries'} found. Check the red cells.`, 'error');
@@ -467,9 +482,11 @@ function giveHint() {
   }
 
   const [row, col] = target;
+  const cellKey = `${row}-${col}`;
   selectedCell = target;
   currentBoard[row][col] = solution[row][col];
-  checkedWrongCells.delete(`${row}-${col}`);
+  checkedWrongCells.delete(cellKey);
+  countedWrongCells.delete(cellKey);
   renderBoard();
   setMessage(`Hint used: row ${row + 1}, column ${col + 1} filled in.`, 'success');
   if (isBoardComplete()) finishGame();
@@ -514,6 +531,7 @@ function newGame() {
   gameOver = false;
   selectedCell = null;
   checkedWrongCells = new Set();
+  countedWrongCells = new Set();
   timerElement.textContent = '00:00';
   mistakesElement.textContent = '0 / 3';
   document.getElementById('game-difficulty').textContent = difficultyElement.value.toUpperCase();
@@ -545,9 +563,12 @@ mobileNumberInput.addEventListener('keydown', event => {
 });
 
 document.addEventListener('keydown', event => {
-  if (gameScreen.hidden || event.target.matches('input, select, textarea')) return;
-  if (event.key >= '1' && event.key <= '9') enterNumber(Number(event.key));
-  if (event.key === 'Backspace' || event.key === 'Delete' || event.key === '0') eraseNumber();
+  const isMobileNumberInput = event.target === mobileNumberInput;
+  if (gameScreen.hidden ||
+      (event.target.matches('input, select, textarea') && !isMobileNumberInput)) return;
+  if (!isMobileNumberInput && event.key >= '1' && event.key <= '9') enterNumber(Number(event.key));
+  if (!isMobileNumberInput &&
+      (event.key === 'Backspace' || event.key === 'Delete' || event.key === '0')) eraseNumber();
   if (event.key === 'ArrowUp' || event.key === 'ArrowDown' ||
       event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
     event.preventDefault();
