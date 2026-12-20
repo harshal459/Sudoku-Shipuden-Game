@@ -596,3 +596,22 @@ if (profile) {
   setSelectedCharacter(validCharacterIds[0]);
 }
 initializeAvatarLoop();
+
+
+// About game popup
+const aboutDialog = document.getElementById('about-dialog');
+const openAboutButton = document.getElementById('open-about');
+const closeAboutButton = document.getElementById('close-about');
+
+openAboutButton.addEventListener('click', () => {
+  if (typeof aboutDialog.showModal === 'function') {
+    aboutDialog.showModal();
+    closeAboutButton.focus();
+  }
+});
+
+closeAboutButton.addEventListener('click', () => aboutDialog.close());
+
+aboutDialog.addEventListener('click', event => {
+  if (event.target === aboutDialog) aboutDialog.close();
+});
