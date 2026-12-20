@@ -298,9 +298,14 @@ input {
 }
 
 .subtitleP1 {
-  color: rgba(58, 40, 31, 0.8);
-  font-size: 12px;
-  line-height: 1.6;
+  max-width: 440px;
+  margin: 12px auto 0;
+  color: #3f2b20;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+  text-align: center;
   font-family: "Sawarabi Mincho", serif;
 }
 
