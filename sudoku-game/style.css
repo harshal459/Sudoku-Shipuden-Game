@@ -1381,3 +1381,45 @@ body:has(#game-screen:not([hidden])) .actions .button-primary:hover {
   }
 
 }
+
+
+/* About game popup */
+.about-trigger { margin-top: 2px; }
+.about-dialog {
+  width: min(92vw, 480px);
+  max-width: none;
+  max-height: min(82vh, 720px);
+  padding: 0;
+  overflow: auto;
+  color: var(--ink);
+  border: 3px solid #4b2c20;
+  border-radius: 20px 14px 20px 14px;
+  background: linear-gradient(rgba(250, 243, 224, 0.96), rgba(250, 243, 224, 0.96)), url("assets/backgrounds/background.png") center / cover;
+  box-shadow: 0 24px 70px rgba(20, 10, 5, 0.48), inset 0 0 0 3px rgba(190, 139, 61, 0.35);
+}
+.about-dialog::backdrop { background: rgba(18, 12, 9, 0.72); backdrop-filter: blur(4px); }
+.about-panel { position: relative; padding: 30px clamp(20px, 5vw, 34px) 24px; }
+.about-close {
+  position: absolute; top: 10px; right: 12px; width: 36px; height: 36px;
+  border: 2px solid #4b2c20; border-radius: 50%; color: #fff8ef;
+  background: linear-gradient(135deg, var(--crimson-1), var(--crimson-2));
+  font: 700 25px/1 "DM Sans", sans-serif; cursor: pointer;
+}
+.about-dialog h2 {
+  margin: 10px 24px 12px; color: #742015;
+  font-family: "Kaushan Script", cursive; font-size: clamp(27px, 6vw, 36px);
+  line-height: 1.2; text-align: center;
+}
+.about-lead { margin: 0 auto 20px; max-width: 360px; color: #5d4638; font-size: 14px; line-height: 1.7; text-align: center; }
+.about-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 22px; }
+.about-detail { padding: 12px; border: 1px solid rgba(91, 58, 45, 0.45); border-radius: 12px; background: rgba(255,255,255,0.48); text-align: center; }
+.about-label { display: block; margin-bottom: 6px; color: #8b3924; font: 10px "Permanent Marker", cursive; letter-spacing: 0.1em; }
+.about-detail strong { color: #39271e; font-size: 13px; }
+.about-dialog h3 { margin: 0 0 8px; color: #742015; font: 18px "Kaushan Script", cursive; }
+.about-features { display: grid; gap: 7px; margin: 0; padding-left: 20px; color: #4e3b30; font-size: 13px; line-height: 1.55; }
+.about-features li::marker { color: #b33c1d; }
+.about-note { margin: 18px 0 0; padding-top: 12px; border-top: 1px solid rgba(91,58,45,0.25); color: #806b5b; font-size: 11px; line-height: 1.5; text-align: center; }
+@media (max-width: 420px) {
+  .about-details { grid-template-columns: 1fr; }
+  .about-panel { padding-top: 28px; }
+}
