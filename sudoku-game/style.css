@@ -326,9 +326,10 @@ input {
 
 .field-label {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
   color: #5a382a;
   font-size: 10px;
+  margin-left: 40px;
 }
 
 #username,
@@ -357,9 +358,9 @@ input {
 }
 
 #username {
-  max-width: 420px;
-  margin-left: auto;
+  max-width: 390px;
   margin-right: auto;
+  margin-left:30px
 }
 
 #username::placeholder {
@@ -487,6 +488,7 @@ input {
   color: var(--red);
   font-size: 12px;
   font-weight: 700;
+  text-align:center;
 }
 
 .button,
