@@ -140,6 +140,7 @@
               </select>
               <button class="button button-primary start-button" id="start-game">Start game <span>→</span></button>
               <button class="text-button" id="edit-profile" type="button">Edit profile</button>
+              <button class="text-button about-trigger" id="open-about" type="button">About the game</button>
             </div>
           </div>
         </div>
@@ -188,6 +189,28 @@
         <div class="scroll-bottom-roller" aria-hidden="true"></div>
       </div>
     </section>
+
+    <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title" aria-describedby="about-description">
+      <div class="about-panel">
+        <button class="about-close" id="close-about" type="button" aria-label="Close about window">×</button>
+        <p class="eyebrow">THE WORLD OF SHINOBI</p>
+        <h2 id="about-title">About Sudoku Shippuden</h2>
+        <p class="about-lead" id="about-description">A Naruto-inspired Sudoku experience where sharp thinking meets the spirit of a shinobi.</p>
+        <div class="about-details">
+          <div class="about-detail"><span class="about-label">DEVELOPER</span><strong>Harshal Patil</strong></div>
+          <div class="about-detail"><span class="about-label">BUILT WITH</span><strong>HTML · CSS · JavaScript</strong></div>
+        </div>
+        <h3>Game features</h3>
+        <ul class="about-features">
+          <li>Choose from Easy, Medium and Hard difficulty.</li>
+          <li>Select a character avatar for your player profile.</li>
+          <li>Track your time, mistakes and puzzle progress.</li>
+          <li>Use hints and check your board as you play.</li>
+          <li>Play on desktop, tablet or mobile.</li>
+        </ul>
+        <p class="about-note">A fan-made Sudoku project inspired by the Naruto universe. Not an official Naruto game.</p>
+      </div>
+    </dialog>
   </main>
   <script src="script.js"></script>
 </body>
